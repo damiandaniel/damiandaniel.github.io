@@ -9,7 +9,7 @@
     <!-- An empty icon, so the browser shows none. -->
     <link rel="icon" href="data:,">
     <link rel="stylesheet" href="style.css">
-    <script src="emacs.js" defer></script>
+    <script src="emacs.js?v=2" defer></script>
   </head>
   <body>
     <div class="menu-bar" aria-hidden="true">
@@ -20,12 +20,11 @@
 
       <!-- The welcome screen. Only shown when JavaScript runs. -->
       <section id="welcome" class="buffer" data-name="*welcome*" hidden>
-        <h1>welcome to damian's emacs</h1>
+        <h1>Emacs</h1>
         <p>hi, I'm damian. this website is an emacs session. have fun lol.</p>
 
         <h2>files</h2>
         <ul class="files">
-          <li>emacs.org <span class="muted">learn emacs (start here)</span></li>
           <li>about.org <span class="muted">who I am</span></li>
           <li>setup.org <span class="muted">what I use</span></li>
           <li>projects.org <span class="muted">what I work on</span></li>
@@ -40,14 +39,6 @@
           <dd>switch buffer</dd>
           <dt>C-x k</dt>
           <dd>kill the buffer and come back here</dd>
-          <dt>C-x C-b</dt>
-          <dd>list buffers</dd>
-          <dt>C-s</dt>
-          <dd>search in the buffer</dd>
-          <dt>M-x</dt>
-          <dd>run a command (TAB lists them)</dd>
-          <dt>C-h t</dt>
-          <dd>the tutorial</dd>
           <dt>C-g</dt>
           <dd>cancel</dd>
         </dl>
@@ -55,73 +46,6 @@
         <button type="button" id="give-up">
           I give up; show me the pages; I'm not competent enough to use emacs
         </button>
-      </section>
-
-      <section class="buffer file" data-name="emacs.org">
-        <h1>emacs tutorial</h1>
-        <p>
-          This is real Emacs, the same keys work in the actual editor. C is Ctrl
-          and M is Meta, which is usually Alt. "C-x C-f" means two key presses, one
-          after the other. RET is Enter.
-        </p>
-
-        <h2>if something goes wrong</h2>
-        <p>Press C-g. It cancels whatever you were doing.</p>
-
-        <h2>moving around</h2>
-        <ul>
-          <li>C-f / C-b: forward / back one character</li>
-          <li>M-f / M-b: forward / back one word</li>
-          <li>C-n / C-p: next / previous line</li>
-          <li>C-a / C-e: start / end of the line</li>
-          <li>C-v / M-v: one screen down / up</li>
-          <li>M-&lt; / M-&gt;: start / end of the buffer</li>
-          <li>C-l: put the cursor line in the middle</li>
-        </ul>
-
-        <h2>editing</h2>
-        <ul>
-          <li>C-d: delete the next character</li>
-          <li>C-k: kill (cut) to the end of the line</li>
-          <li>C-SPC: set the mark, then move to select</li>
-          <li>C-w / M-w: kill / copy the selection</li>
-          <li>C-y: yank (paste), then M-y for older kills</li>
-          <li>C-/: undo</li>
-        </ul>
-
-        <h2>files and buffers</h2>
-        <ul>
-          <li>C-x C-f: open a file</li>
-          <li>C-x C-s: save</li>
-          <li>C-x b: switch buffer</li>
-          <li>C-x C-b: list buffers</li>
-          <li>C-x k: kill a buffer</li>
-          <li>C-x C-c: quit (good luck)</li>
-        </ul>
-
-        <h2>windows</h2>
-        <ul>
-          <li>C-x 2 / C-x 3: split below / to the right</li>
-          <li>C-x o: go to the other window</li>
-          <li>C-x 1: only keep this window</li>
-        </ul>
-
-        <h2>searching and commands</h2>
-        <ul>
-          <li>C-s / C-r: search forward / backward, press again for the next match</li>
-          <li>M-%: search and replace</li>
-          <li>M-x: run any command by name</li>
-          <li>C-h k: what does this key do?</li>
-          <li>C-h t: the official tutorial, inside real Emacs</li>
-        </ul>
-
-        <h2>what works on this website</h2>
-        <p>
-          Opening, buffers, search, scrolling (C-v, M-v, C-p, M-&lt;, M-&gt;), C-l,
-          M-x and C-h t. The files are read only, so there is no editing, and
-          there's only one window. Your browser keeps C-n and C-w for itself, use
-          the arrow keys.
-        </p>
       </section>
 
       <section class="buffer file" data-name="about.org">
@@ -206,10 +130,6 @@
           <li><a href="https://forge.fedoraproject.org/damiand">fedora forge</a></li>
           <li><a href="https://repology.org/maintainer/damian%40danielovci.net">repology</a></li>
         </ul>
-      </section>
-      <section id="buffer-list" class="buffer" data-name="*Buffer List*" hidden>
-        <h1>buffers</h1>
-        <ul></ul>
       </section>
     </main>
 

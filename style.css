@@ -145,9 +145,8 @@ button {
   cursor: pointer;
 }
 
-/* The current search match */
+/* The welcome title has no Org asterisk */
 
-::highlight(search) {
-  background: var(--heading);
-  color: var(--paper);
+#welcome h1::before {
+  content: none;
 }
