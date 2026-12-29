@@ -1,0 +1,154 @@
+// A very small pretend Emacs for reading four files.
+
+const windowElement = document.getElementById("window");
+const welcome = document.getElementById("welcome");
+const modeLine = document.getElementById("mode-line");
+const minibuffer = document.getElementById("minibuffer");
+const prompt = document.getElementById("prompt");
+const input = document.getElementById("input");
+const files = [...document.querySelectorAll(".file")];
+const buffers = [welcome, ...files];
+
+let current = welcome;
+let previous = welcome;
+let prefix = false;     // true after C-x
+let onSubmit = null;    // set while the minibuffer asks for a name
+let choices = [];       // names that TAB can complete
+let gaveUp = false;
+
+// Put the email addresses together, so simple scrapers don't find them.
+for (const item of document.querySelectorAll(".email")) {
+  const address = `${item.dataset.user}@${item.dataset.domain}`;
+  const link = document.createElement("a");
+  link.href = `mailto:${address}`;
+  link.textContent = address;
+  item.replaceChildren(link);
+}
+
+function message(text) {
+  prompt.textContent = text;
+}
+
+function show(buffer) {
+  if (buffer !== current) {
+    previous = current;
+    current = buffer;
+  }
+  for (const other of buffers) {
+    other.hidden = other !== buffer;
+  }
+  modeLine.textContent = `-:---  ${buffer.dataset.name}   All L1   (Org)`;
+  windowElement.scrollTop = 0;
+}
+
+function closeMinibuffer() {
+  onSubmit = null;
+  input.hidden = true;
+  input.value = "";
+  message("");
+  windowElement.focus();
+}
+
+function ask(question, names, submit) {
+  choices = names;
+  onSubmit = submit;
+  message(question);
+  input.hidden = false;
+  input.focus();
+}
+
+function openByName(name) {
+  const buffer = buffers.find((b) => b.dataset.name === name);
+  if (buffer) {
+    show(buffer);
+  } else {
+    message(`no such file: ${name}`);
+  }
+}
+
+function findFile() {
+  const names = files.map((file) => file.dataset.name);
+  ask("Find file: ~/", names, openByName);
+}
+
+function switchBuffer() {
+  const names = buffers.map((buffer) => buffer.dataset.name);
+  const fallback = previous.dataset.name;
+  ask(`Switch to buffer (default ${fallback}): `, names, (name) => openByName(name || fallback));
+}
+
+function complete() {
+  const matches = choices.filter((name) => name.startsWith(input.value));
+  if (matches.length === 1) {
+    input.value = matches[0];
+  } else {
+    message(`[${matches.join("  ") || "no match"}] `);
+  }
+}
+
+// The key that comes after C-x.
+function runPrefixed(key, ctrl) {
+  if (ctrl && key === "f") findFile();
+  else if (!ctrl && key === "b") switchBuffer();
+  else if (!ctrl && key === "k") show(welcome);
+  else if (ctrl && key === "c") message("you can't quit, it's a website");
+  else message(`C-x ${ctrl ? "C-" : ""}${key} is undefined`);
+}
+
+function onKey(event) {
+  if (gaveUp || ["Control", "Shift", "Alt", "Meta"].includes(event.key)) {
+    return;
+  }
+  const key = event.key.toLowerCase();
+  const ctrl = event.ctrlKey && !event.altKey;
+
+  if (ctrl && key === "g") {
+    event.preventDefault();
+    prefix = false;
+    closeMinibuffer();
+    message("Quit");
+  } else if (prefix) {
+    event.preventDefault();
+    prefix = false;
+    message("");
+    runPrefixed(key, ctrl);
+  } else if (ctrl && key === "x") {
+    event.preventDefault();
+    closeMinibuffer();
+    prefix = true;
+    message("C-x-");
+  } else if (onSubmit && key === "tab") {
+    event.preventDefault();
+    complete();
+  } else if (onSubmit && key === "enter") {
+    event.preventDefault();
+    const submit = onSubmit;
+    const value = input.value.trim();
+    closeMinibuffer();
+    submit(value);
+  }
+}
+
+// Without JavaScript the page is just all four files. With it, start Emacs.
+function start() {
+  document.body.classList.add("emacs");
+  modeLine.hidden = false;
+  minibuffer.hidden = false;
+  show(welcome);
+  windowElement.focus();
+  document.addEventListener("keydown", onKey);
+}
+
+document.getElementById("give-up").addEventListener("click", () => {
+  gaveUp = true;
+  document.body.classList.remove("emacs");
+  welcome.hidden = true;
+  modeLine.hidden = true;
+  minibuffer.hidden = true;
+  for (const file of files) {
+    file.hidden = false;
+  }
+  window.scrollTo(0, 0);
+});
+
+start();

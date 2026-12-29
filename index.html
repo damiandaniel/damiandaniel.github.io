@@ -4,50 +4,140 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Damian Daniel</title>
-    <meta name="description" content="Damian Daniel, free software contributor.">
+    <meta name="description" content="Damian Daniel's homepage, as an Emacs session.">
     <link rel="canonical" href="https://damiand.me/">
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23aaa'/%3E%3Crect width='32' height='8' fill='%23000'/%3E%3Ctext x='16' y='26' font-family='monospace' font-size='18' text-anchor='middle'%3Ed%3C/text%3E%3C/svg%3E">
+    <!-- An empty icon, so the browser shows none. -->
+    <link rel="icon" href="data:,">
     <link rel="stylesheet" href="style.css">
+    <script src="emacs.js" defer></script>
   </head>
   <body>
-    <div class="desktop">
-      <nav class="menu" aria-label="Pages">
-        <div class="title-bar">damiand</div>
-        <a href="./" aria-current="page">About</a>
-        <a href="projects.html">Projects</a>
-        <a href="contact.html">Contact</a>
-      </nav>
+    <div class="menu-bar" aria-hidden="true">
+      File Edit Options Buffers Tools Help
+    </div>
 
-      <main class="window">
-        <div class="title-bar">About</div>
-        <div class="content">
-          <h1>Damian Daniel</h1>
-          <p class="muted">Free software contributor.</p>
-          <p>
-            I contribute to Debian and maintain packages in Fedora. My interests run from
-            Wayland and desktops to security bugfixing, package salvaging, science and
-            medicine, ham radio and LoRaWAN.
-          </p>
+    <main id="window" tabindex="-1">
 
-          <h2>Debian</h2>
-          <p>
-            I help out in several teams, including Salvaging, Python, Perl, Rust, COSMIC,
-            Med, Science and Hamradio, and I edit the wiki.
-          </p>
+      <!-- The welcome screen. Only shown when JavaScript runs. -->
+      <section id="welcome" class="buffer" data-name="*welcome*" hidden>
+        <h1>welcome to damian's emacs</h1>
+        <p>hi, i'm damian. this website is an emacs session. have fun lol.</p>
 
-          <h2>Fedora</h2>
-          <p>I develop, maintain packages and do quality assurance.</p>
+        <h2>files</h2>
+        <ul class="files">
+          <li>about.org <span class="muted">who i am</span></li>
+          <li>setup.org <span class="muted">what i use</span></li>
+          <li>projects.org <span class="muted">what i work on</span></li>
+          <li>contact.org <span class="muted">where to find me</span></li>
+        </ul>
 
-          <h2>Languages</h2>
-          <dl>
-            <dt>code</dt>
-            <dd>C, Go, Lua, Java</dd>
+        <h2>how to open them</h2>
+        <dl>
+          <dt>C-x C-f</dt>
+          <dd>open a file (type the name, TAB completes, RET opens)</dd>
+          <dt>C-x b</dt>
+          <dd>switch buffer</dd>
+          <dt>C-x k</dt>
+          <dd>kill the buffer and come back here</dd>
+          <dt>C-g</dt>
+          <dd>cancel</dd>
+        </dl>
+        <p class="muted">C means Ctrl. so C-x C-f is Ctrl+x, then Ctrl+f.</p>
 
-            <dt>speak</dt>
-            <dd>English, German, Slovak, French</dd>
-          </dl>
-        </div>
-      </main>
+        <button type="button" id="give-up">
+          I give up; show me the pages; I'm not competent enough to use emacs
+        </button>
+      </section>
+
+      <section class="buffer file" data-name="about.org">
+        <h1>about</h1>
+        <p>
+          i came into contact with linux and open source without realizing it,
+          ubuntu was just on our home computer. i noticed the difference later, as
+          i got more into operating systems. around then i got my first laptop and
+          i've been a proud debian sid user ever since. then i started teaching
+          myself languages like go and c, and open source came easily after that.
+        </p>
+        <p>i've been doing full stack dev for 5 years.</p>
+
+        <h2>debian</h2>
+        <p>
+          i help out in a bunch of teams: salvaging, python, perl, rust, cosmic,
+          med, science, hamradio. i started the trinity team and i edit the wiki.
+        </p>
+
+        <h2>fedora</h2>
+        <p>package maintainer, and some quality assurance.</p>
+
+        <h2>other stuff</h2>
+        <p>
+          i love making electronic music. i play the original starcraft and UT/DR.
+          i'm also into ham radio and lorawan.
+        </p>
+        <p>i speak english, german, slovak and french.</p>
+      </section>
+
+      <section class="buffer file" data-name="setup.org">
+        <h1>setup</h1>
+        <ul>
+          <li>distro: debian sid</li>
+          <li>wm: swayfx</li>
+          <li>editor: emacs. i love emacs.</li>
+          <li>terminal: kitty</li>
+          <li>shell: bash</li>
+          <li>keyboard: keychron v1</li>
+        </ul>
+
+        <h2>other machines</h2>
+        <ul>
+          <li>fedora silverblue</li>
+          <li>SLE</li>
+          <li>a proxmox box</li>
+          <li>work machine with RHEL and tiny11</li>
+        </ul>
+      </section>
+
+      <section class="buffer file" data-name="projects.org">
+        <h1>projects</h1>
+        <ul>
+          <li><a href="https://github.com/wlrfx/scenefx">scenefx</a>: co-lead. eye candy for wlroots compositors.</li>
+          <li><a href="https://github.com/wlrfx/swayfx">swayfx</a>: co-lead. sway, but with eye candy.</li>
+          <li><a href="https://github.com/noctalia-dev/noctalia">noctalia</a>: co-maintainer. a desktop shell for wayland.</li>
+          <li><a href="https://github.com/damiandaniel/Noco">noco</a>: mine. a small x11 desktop, no compositor.</li>
+          <li><a href="https://github.com/boreal-project/TaigaWM">taigawm</a>: contributed to it.</li>
+          <li><a href="https://github.com/meowcat767/uvmc-p2p">uvmc-p2p</a>: contributed to it.</li>
+        </ul>
+      </section>
+
+      <section class="buffer file" data-name="contact.org">
+        <h1>contact</h1>
+        <ul>
+          <li>email
+            <ul>
+              <li class="email" data-user="damian" data-domain="danielovci.net">damian AT danielovci DOT net</li>
+              <li class="email" data-user="damiand" data-domain="fedoraproject.org">damiand AT fedoraproject DOT org</li>
+              <li class="email" data-user="damian" data-domain="noctalia.dev">damian AT noctalia DOT dev</li>
+            </ul>
+          </li>
+          <li>irc: damian on OFTC</li>
+          <li>matrix: <a href="https://matrix.to/#/@damiand:fedora.im">@damiand:fedora.im</a></li>
+          <li>discord: @damian.daniel</li>
+        </ul>
+
+        <h2>elsewhere</h2>
+        <ul>
+          <li><a href="https://github.com/damiandaniel">github</a></li>
+          <li><a href="https://wiki.debian.org/DamianDaniel">debian wiki</a></li>
+          <li><a href="https://forge.fedoraproject.org/damiand">fedora forge</a></li>
+          <li><a href="https://repology.org/maintainer/damian%40danielovci.net">repology</a></li>
+        </ul>
+      </section>
+    </main>
+
+    <div class="mode-line" id="mode-line" hidden></div>
+    <div class="minibuffer" id="minibuffer" hidden>
+      <label id="prompt" for="input"></label>
+      <input id="input" autocomplete="off" autocapitalize="off" spellcheck="false" hidden>
     </div>
   </body>
 </html>
