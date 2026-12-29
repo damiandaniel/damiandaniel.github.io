@@ -152,6 +152,36 @@ function start() {
   document.addEventListener("keydown", onKey);
 }
 
+const menu = document.getElementById("menu");
+const menuTitles = [...document.querySelectorAll(".menu-bar button")];
+
+function closeMenu() {
+  menu.hidden = true;
+  for (const title of menuTitles) {
+    title.setAttribute("aria-expanded", "false");
+  }
+}
+
+document.addEventListener("click", (event) => {
+  const title = event.target.closest(".menu-bar button");
+  const wasOpen = title?.getAttribute("aria-expanded") === "true";
+  closeMenu();
+  if (title && !wasOpen) {
+    title.setAttribute("aria-expanded", "true");
+    menu.hidden = false;
+    const box = title.getBoundingClientRect();
+    const maxLeft = document.documentElement.clientWidth - menu.offsetWidth;
+    menu.style.left = `${Math.min(box.left, maxLeft) + window.scrollX}px`;
+    menu.style.top = `${box.bottom + window.scrollY}px`;
+  }
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" || (event.ctrlKey && event.key.toLowerCase() === "g")) {
+    closeMenu();
+  }
+});
+
 document.getElementById("give-up").addEventListener("click", () => {
   gaveUp = true;
   document.body.classList.remove("emacs");

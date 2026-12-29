@@ -9,11 +9,24 @@
     <!-- An empty icon, so the browser shows none. -->
     <link rel="icon" href="data:,">
     <link rel="stylesheet" href="style.css">
-    <script src="emacs.js?v=3" defer></script>
+    <script src="emacs.js?v=4" defer></script>
   </head>
   <body>
-    <div class="menu-bar" aria-hidden="true">
-      File Edit Options Buffers Tools Help
+    <div class="menu-bar">
+      <button type="button" aria-expanded="false">File</button>
+      <button type="button" aria-expanded="false">Edit</button>
+      <button type="button" aria-expanded="false">Options</button>
+      <button type="button" aria-expanded="false">Buffers</button>
+      <button type="button" aria-expanded="false">Tools</button>
+      <button type="button" aria-expanded="false">Help</button>
+    </div>
+    <div class="menu" id="menu" hidden>
+      <button type="button">what</button>
+      <button type="button">are</button>
+      <button type="button">you</button>
+      <button type="button">looking</button>
+      <button type="button">at</button>
+      <button type="button">noob</button>
     </div>
 
     <main id="window" tabindex="-1">
