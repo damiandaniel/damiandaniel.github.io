@@ -144,3 +144,10 @@ button {
   font: inherit;
   cursor: pointer;
 }
+
+/* The current search match */
+
+::highlight(search) {
+  background: var(--heading);
+  color: var(--paper);
+}

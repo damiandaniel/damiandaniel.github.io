@@ -21,13 +21,14 @@
       <!-- The welcome screen. Only shown when JavaScript runs. -->
       <section id="welcome" class="buffer" data-name="*welcome*" hidden>
         <h1>welcome to damian's emacs</h1>
-        <p>hi, i'm damian. this website is an emacs session. have fun lol.</p>
+        <p>hi, I'm damian. this website is an emacs session. have fun lol.</p>
 
         <h2>files</h2>
         <ul class="files">
-          <li>about.org <span class="muted">who i am</span></li>
-          <li>setup.org <span class="muted">what i use</span></li>
-          <li>projects.org <span class="muted">what i work on</span></li>
+          <li>emacs.org <span class="muted">learn emacs (start here)</span></li>
+          <li>about.org <span class="muted">who I am</span></li>
+          <li>setup.org <span class="muted">what I use</span></li>
+          <li>projects.org <span class="muted">what I work on</span></li>
           <li>contact.org <span class="muted">where to find me</span></li>
         </ul>
 
@@ -39,31 +40,105 @@
           <dd>switch buffer</dd>
           <dt>C-x k</dt>
           <dd>kill the buffer and come back here</dd>
+          <dt>C-x C-b</dt>
+          <dd>list buffers</dd>
+          <dt>C-s</dt>
+          <dd>search in the buffer</dd>
+          <dt>M-x</dt>
+          <dd>run a command (TAB lists them)</dd>
+          <dt>C-h t</dt>
+          <dd>the tutorial</dd>
           <dt>C-g</dt>
           <dd>cancel</dd>
         </dl>
-        <p class="muted">C means Ctrl. so C-x C-f is Ctrl+x, then Ctrl+f.</p>
 
         <button type="button" id="give-up">
           I give up; show me the pages; I'm not competent enough to use emacs
         </button>
       </section>
 
+      <section class="buffer file" data-name="emacs.org">
+        <h1>emacs tutorial</h1>
+        <p>
+          This is real Emacs, the same keys work in the actual editor. C is Ctrl
+          and M is Meta, which is usually Alt. "C-x C-f" means two key presses, one
+          after the other. RET is Enter.
+        </p>
+
+        <h2>if something goes wrong</h2>
+        <p>Press C-g. It cancels whatever you were doing.</p>
+
+        <h2>moving around</h2>
+        <ul>
+          <li>C-f / C-b: forward / back one character</li>
+          <li>M-f / M-b: forward / back one word</li>
+          <li>C-n / C-p: next / previous line</li>
+          <li>C-a / C-e: start / end of the line</li>
+          <li>C-v / M-v: one screen down / up</li>
+          <li>M-&lt; / M-&gt;: start / end of the buffer</li>
+          <li>C-l: put the cursor line in the middle</li>
+        </ul>
+
+        <h2>editing</h2>
+        <ul>
+          <li>C-d: delete the next character</li>
+          <li>C-k: kill (cut) to the end of the line</li>
+          <li>C-SPC: set the mark, then move to select</li>
+          <li>C-w / M-w: kill / copy the selection</li>
+          <li>C-y: yank (paste), then M-y for older kills</li>
+          <li>C-/: undo</li>
+        </ul>
+
+        <h2>files and buffers</h2>
+        <ul>
+          <li>C-x C-f: open a file</li>
+          <li>C-x C-s: save</li>
+          <li>C-x b: switch buffer</li>
+          <li>C-x C-b: list buffers</li>
+          <li>C-x k: kill a buffer</li>
+          <li>C-x C-c: quit (good luck)</li>
+        </ul>
+
+        <h2>windows</h2>
+        <ul>
+          <li>C-x 2 / C-x 3: split below / to the right</li>
+          <li>C-x o: go to the other window</li>
+          <li>C-x 1: only keep this window</li>
+        </ul>
+
+        <h2>searching and commands</h2>
+        <ul>
+          <li>C-s / C-r: search forward / backward, press again for the next match</li>
+          <li>M-%: search and replace</li>
+          <li>M-x: run any command by name</li>
+          <li>C-h k: what does this key do?</li>
+          <li>C-h t: the official tutorial, inside real Emacs</li>
+        </ul>
+
+        <h2>what works on this website</h2>
+        <p>
+          Opening, buffers, search, scrolling (C-v, M-v, C-p, M-&lt;, M-&gt;), C-l,
+          M-x and C-h t. The files are read only, so there is no editing, and
+          there's only one window. Your browser keeps C-n and C-w for itself, use
+          the arrow keys.
+        </p>
+      </section>
+
       <section class="buffer file" data-name="about.org">
         <h1>about</h1>
         <p>
-          i came into contact with linux and open source without realizing it,
-          ubuntu was just on our home computer. i noticed the difference later, as
-          i got more into operating systems. around then i got my first laptop and
-          i've been a proud debian sid user ever since. then i started teaching
+          I came into contact with linux and open source without realizing it,
+          ubuntu was just on our home computer. I noticed the difference later, as
+          I got more into operating systems. around then I got my first laptop and
+          I've been a proud debian sid user ever since. then I started teaching
           myself languages like go and c, and open source came easily after that.
         </p>
-        <p>i've been doing full stack dev for 5 years.</p>
+        <p>I've been doing full stack dev for 5 years.</p>
 
         <h2>debian</h2>
         <p>
-          i help out in a bunch of teams: salvaging, python, perl, rust, cosmic,
-          med, science, hamradio. i started the trinity team and i edit the wiki.
+          I help out in a bunch of teams: salvaging, python, perl, rust, cosmic,
+          med, science, hamradio. I started the trinity team and I edit the wiki.
         </p>
 
         <h2>fedora</h2>
@@ -71,10 +146,10 @@
 
         <h2>other stuff</h2>
         <p>
-          i love making electronic music. i play the original starcraft and UT/DR.
-          i'm also into ham radio and lorawan.
+          I love making electronic music. I play the original starcraft and UT/DR.
+          I'm also into ham radio and lorawan.
         </p>
-        <p>i speak english, german, slovak and french.</p>
+        <p>I speak english, german, slovak and french.</p>
       </section>
 
       <section class="buffer file" data-name="setup.org">
@@ -82,7 +157,7 @@
         <ul>
           <li>distro: debian sid</li>
           <li>wm: swayfx</li>
-          <li>editor: emacs. i love emacs.</li>
+          <li>editor: emacs. I love emacs.</li>
           <li>terminal: kitty</li>
           <li>shell: bash</li>
           <li>keyboard: keychron v1</li>
@@ -127,10 +202,14 @@
         <h2>elsewhere</h2>
         <ul>
           <li><a href="https://github.com/damiandaniel">github</a></li>
-          <li><a href="https://wiki.debian.org/DamianDaniel">debian wiki</a></li>
+          <li><a href="https://wiki.debian.org/damian">debian wiki</a></li>
           <li><a href="https://forge.fedoraproject.org/damiand">fedora forge</a></li>
           <li><a href="https://repology.org/maintainer/damian%40danielovci.net">repology</a></li>
         </ul>
+      </section>
+      <section id="buffer-list" class="buffer" data-name="*Buffer List*" hidden>
+        <h1>buffers</h1>
+        <ul></ul>
       </section>
     </main>
 
