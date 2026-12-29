@@ -155,10 +155,10 @@ function start() {
 document.getElementById("give-up").addEventListener("click", () => {
   gaveUp = true;
   document.body.classList.remove("emacs");
-  // Keep only the title of the welcome screen, with a new text.
+  // Keep only the title, with a new text, and the donation section.
   const title = welcome.querySelector("h1");
   title.textContent = "Really? You give up, I expected more from you /:";
-  welcome.replaceChildren(title);
+  welcome.replaceChildren(title, document.getElementById("donate"));
   welcome.hidden = false;
   modeLine.hidden = true;
   minibuffer.hidden = true;

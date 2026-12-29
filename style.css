@@ -145,6 +145,11 @@ button {
   cursor: pointer;
 }
 
+.address {
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+
 /* The welcome title has no Org asterisk */
 
 #welcome h1::before {
