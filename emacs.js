@@ -162,19 +162,32 @@ function closeMenu() {
   }
 }
 
+function openMenu(title) {
+  closeMenu();
+  title.setAttribute("aria-expanded", "true");
+  menu.hidden = false;
+  const box = title.getBoundingClientRect();
+  const maxLeft = document.documentElement.clientWidth - menu.offsetWidth;
+  menu.style.left = `${Math.min(box.left, maxLeft) + window.scrollX}px`;
+  menu.style.top = `${box.bottom + window.scrollY}px`;
+}
+
 document.addEventListener("click", (event) => {
   const title = event.target.closest(".menu-bar button");
-  const wasOpen = title?.getAttribute("aria-expanded") === "true";
-  closeMenu();
-  if (title && !wasOpen) {
-    title.setAttribute("aria-expanded", "true");
-    menu.hidden = false;
-    const box = title.getBoundingClientRect();
-    const maxLeft = document.documentElement.clientWidth - menu.offsetWidth;
-    menu.style.left = `${Math.min(box.left, maxLeft) + window.scrollX}px`;
-    menu.style.top = `${box.bottom + window.scrollY}px`;
+  if (title && title.getAttribute("aria-expanded") !== "true") {
+    openMenu(title);
+  } else {
+    closeMenu();
   }
 });
+
+for (const title of menuTitles) {
+  title.addEventListener("pointerenter", (event) => {
+    if (!menu.hidden && event.pointerType === "mouse") {
+      openMenu(title);
+    }
+  });
+}
 
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape" || (event.ctrlKey && event.key.toLowerCase() === "g")) {
