@@ -199,6 +199,15 @@ button {
   border-bottom: 2px solid var(--chrome);
 }
 
+.contact {
+  grid-template-columns: 12ch minmax(0, 1fr);
+  overflow-wrap: anywhere;
+}
+
+.contact dd {
+  grid-column: 2;
+}
+
 /* The welcome title has no Org asterisk */
 
 #welcome h1::before {
