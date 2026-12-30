@@ -193,6 +193,12 @@ button {
   user-select: all;
 }
 
+#donate {
+  margin-bottom: 32px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid var(--chrome);
+}
+
 /* The welcome title has no Org asterisk */
 
 #welcome h1::before {
