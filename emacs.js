@@ -77,6 +77,11 @@ function switchBuffer() {
   ask(`Switch to buffer (default ${fallback}): `, names, (name) => openByName(name || fallback));
 }
 
+function cycle(step) {
+  const index = buffers.indexOf(current);
+  show(buffers[(index + step + buffers.length) % buffers.length]);
+}
+
 function complete() {
   const matches = choices.filter((name) => name.startsWith(input.value));
   if (matches.length === 1) {
@@ -101,6 +106,8 @@ function runPrefixed(key, ctrl) {
   else if (ctrl && key === "c") quit();
   else if (!ctrl && key === "b") switchBuffer();
   else if (!ctrl && key === "k") show(welcome);
+  else if (key === "arrowleft") cycle(-1);
+  else if (key === "arrowright") cycle(1);
   else message(`C-x ${ctrl ? "C-" : ""}${key} is undefined`);
 }
 
@@ -195,12 +202,12 @@ document.addEventListener("keydown", (event) => {
   }
 });
 
-document.getElementById("give-up").addEventListener("click", () => {
+function giveUp(heading) {
   gaveUp = true;
   document.body.classList.remove("emacs");
   // Keep only the title, with a new text, and the donation section.
   const title = welcome.querySelector("h1");
-  title.textContent = "Really? You give up, I expected more from you /:";
+  title.textContent = heading;
   welcome.replaceChildren(title, document.getElementById("donate"));
   welcome.hidden = false;
   modeLine.hidden = true;
@@ -209,6 +216,16 @@ document.getElementById("give-up").addEventListener("click", () => {
     file.hidden = false;
   }
   window.scrollTo(0, 0);
+}
+
+document.getElementById("give-up").addEventListener("click", () => {
+  giveUp("Really? You give up, I expected more from you /:");
 });
 
-start();
+const isPhone = matchMedia("(pointer: coarse)").matches && Math.min(screen.width, screen.height) < 600;
+
+if (isPhone) {
+  giveUp("Try this on Desktop.");
+} else {
+  start();
+}
